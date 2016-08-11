@@ -6,6 +6,7 @@
 
 #### Nodes
 * id: integer
+* turn_table_id: integer
 * geom: geometry (point)
 
 #### Edges
@@ -26,10 +27,6 @@
 
 #### Turn-tables
 * id: integer
-
-##### Node-to-turn-tables
-* node_id: integer
-* turn-table_id: integer
 
 ##### Turn-table values
 * matrix_id: integer
