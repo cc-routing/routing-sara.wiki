@@ -19,6 +19,11 @@
 * metric_speed_backward: float
 * geom: geometry (linestring)
 
+#### Node-to-edges
+* node_id: integer
+* order: integer
+* edge_id: integer
+
 #### Turn-tables
 * id: integer
 
