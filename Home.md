@@ -1,1 +1,1 @@
-Welcome to the routing-sra wiki!
+Welcome to the Seznam routing algorithm wiki!
