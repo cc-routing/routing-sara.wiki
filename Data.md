@@ -33,3 +33,5 @@
 * row_id: integer
 * column_id: integer
 * value: float
+
+![data_model](https://github.com/blahami2/routing-sra/blob/development/wiki/images/data/SRA_Data_Model.png)
