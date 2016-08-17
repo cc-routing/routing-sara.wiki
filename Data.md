@@ -5,7 +5,7 @@
 ### Input (initial)
 
 ![data_model](https://github.com/blahami2/routing-sra/blob/images/wiki/images/data/SRA_Data_Model.png)
-
+<!--- 
 #### Nodes
 * id: integer
 * turn_table_id: integer
@@ -35,6 +35,7 @@
 * row_id: integer
 * column_id: integer
 * value: float
+--->
 
 # Data flow
 ![Data flow](https://github.com/blahami2/routing-sra/blob/images/wiki/images/data/SRA%20Data%20Flow.png)
