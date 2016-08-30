@@ -2,7 +2,7 @@
 * Reduces graph size
 * Preserves graph structure
 
-## Minimal cuts
+## Minimal cuts filtering algorithm
 
 ```java
 while (Q.notEmpty()) {
@@ -18,8 +18,8 @@ while (Q.notEmpty()) {
 }
 ```
 
-### Minimal-cut
-* Ford-Fulkerson algorithm
+### S-T minimal-cut
+#### Ford-Fulkerson algorithm
 ```java
 while ( findImprovementPath( predecessors, pathFlows, limits, flows, source, target ) ) {
     maxFlow += pathFlows[target];
