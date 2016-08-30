@@ -62,6 +62,30 @@ boolean findImprovementPath( int[] predecessors, int[] pathFlows, int[][] limits
     return node == target;
 }
 ```
+```java
+private void increaseFlow( int[] predecessors, int[] pathFlows, int[][] limits, int[][] flows, int source, int target ) {
+    // increase flow along the improvement path
+    // travel from target
+    int predecessor = target;
+    int node = target;
+    int pathFlow = pathFlows[target];
+    // while source is not reached
+    while ( node != source ) {
+        // set node to previous predecessor
+        node = predecessor;
+        // set predecessor to node's predecessor (without the sign)
+        predecessor = Math.abs( predecessors[node] );
+        // check the sign, if flow went forward
+        if ( predecessors[node] > 0 ) {
+            // add target's delta to flow in the forward direction
+            flows[predecessor][node] += pathFlow;
+        } else {
+            // if backward, substract target's delta from flow in backward direction
+            flows[node][predecessor] -= pathFlow;
+        }
+    }
+}
+```
 
 # Partitioning
 * Builds partitions
