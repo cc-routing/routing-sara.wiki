@@ -1,0 +1,23 @@
+# Preprocessing
+## Goals
+- Minimize routing time inside a partition
+- Minimize number of cut edges
+
+## Settings
+- Cell size: 1000; 50000; *2
+- Cell ratio: 0.1; 1; +0.1
+- Core ratio: 0.1; 1; +0.1
+- Low interval probability: 0.01; 0.5; *2
+- Low interval <0,?>: 0.1; 0.9; +0.1
+- Number of assembly runs: 1; 1000; +50
+
+### Default
+- Cell size: 10000
+- Cell ratio: 1
+- Core ratio: 0.1
+- Low interval probability: 0.03
+- Low interval <0,?>: 0.6
+- Number of assembly runs: 1000
+
+## Result format
+- 
