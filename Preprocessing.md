@@ -20,6 +20,7 @@ while (Q.notEmpty()) {
 
 ### S-T minimal-cut
 #### Ford-Fulkerson algorithm
+**CAUTION! Add/substract 1 to predecessors, see condition in the increaseFlow method: predecessor[] > 0**
 ```java
 while ( findImprovementPath( predecessors, pathFlows, limits, flows, source, target ) ) {
     maxFlow += pathFlows[target];
