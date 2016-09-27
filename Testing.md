@@ -20,4 +20,14 @@
 - Number of assembly runs: 1000
 
 ## Result format
-- 
+- CSV
+- Table with columns
+  - Input info (see above)
+  - Number of cells
+  - Minimum cell size
+  - Maximum cell size
+  - Median cell size
+  - Average cell size
+  - Number of cut edges
+  - Filtering time
+  - Assembly time
