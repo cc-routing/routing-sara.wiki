@@ -31,3 +31,10 @@
   - Number of cut edges
   - Filtering time
   - Assembly time
+
+## Tips
+- Perform query operation and measure performance on the actual output as one of the metrics
+- Run query multiple times in order to get rid of side-effects (JIT, etc.)
+- Bigger cell size leads to fewer cut edges, which leads to better performance accross cells, but also to worse performance inside a cell, test both at the same time and find minimum!
+
+# Query
