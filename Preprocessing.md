@@ -151,7 +151,7 @@ private double score( NodePair nodePair, double ratio ) { // score({x,y}) = r * 
 ### `initQueue`
 
 ```java
-PriorityQueue<NodePair> initQueue( ContractGraph graph, long currentMaxCellSize ) { // Q = {{x,y}; x,y  V, {x,y}E, s(x)+s(y) < U}
+PriorityQueue initQueue( Graph graph, long maxCellSize ) { // Q = {{x,y}; x,y  V, {x,y}E, s(x)+s(y) < U}
     double ratio = generateR();
     PriorityQueue queue = new PriorityQueue();
     for ( Node source : graph.getNodes() ) {
@@ -170,7 +170,16 @@ PriorityQueue<NodePair> initQueue( ContractGraph graph, long currentMaxCellSize 
 ### `clearPairs`
 
 ```java
-todo
+PriorityQueue clearPairs( PriorityQueue queue, NodePair origPair, Node origNode ) {
+    for ( Edge edge : origNode.getEdges() ) { // for all possible pairs of the original node
+        Node neighbor = edge.getOtherNode( origNode );
+        NodePair nodePair = new NodePair( origNode, neighbor, edge ); 
+        if ( queue.contains( nodePair ) ) { // remove if the pair exists (it does not have to (size higher than the limit))
+            queue.remove( nodePair );
+        }
+    }
+    return queue;
+}
 ```
 
 ### `merge`
