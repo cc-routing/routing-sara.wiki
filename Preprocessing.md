@@ -158,7 +158,7 @@ PriorityQueue initQueue( Graph graph, long maxCellSize ) { // Q = {{x,y}; x,y  V
         for ( Edge edge : node.getEdges() ) {
             Node target = edge.getOtherNode( source );
             NodePair nodePair = new NodePair( source, target, edge ); // create all pairs
-            if ( !queue.contains( nodePair ) && ( source.getNodes().size() + target.getNodes().size() < maxCellSize ) ) { // add if s(x) + s(y) < U (only once per each unique pair)
+            if ( !queue.contains( nodePair ) && ( source.getSize() + target.getSize() < maxCellSize ) ) { // add if s(x) + s(y) < U (only once per each unique pair)
                 queue.add( nodePair, score( nodePair, ratio ) );
             }
         }
@@ -190,7 +190,7 @@ PriorityQueue addPairs( PriorityQueue queue, Node node, long maxCellSize ) {
     for (Edge edge : node.getEdges() ) { // for each possible pair with this node
         Node neighbor = edge.getOtherNode( node );
         NodePair nodePair = new NodePair( node, neighbor, edge );
-        if ( nodePair.source.getNodes().size() + nodePair.target.getNodes().size() < currentMaxCellSize ) { // add if the size is lower than limit
+        if ( nodePair.source.getSize() + nodePair.target.getSize() < currentMaxCellSize ) { // add if the size is lower than limit
             double newScore = score( nodePair, ratio );
             queue.add( nodePair, newScore );
         }
