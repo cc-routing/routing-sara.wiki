@@ -159,7 +159,7 @@ PriorityQueue<NodePair> initQueue( ContractGraph graph, long currentMaxCellSize 
             Node target = edge.getOtherNode( source );
             NodePair nodePair = new NodePair( source, target, edge ); // create all pairs
             if ( !queue.contains( nodePair ) && ( source.getNodes().size() + target.getNodes().size() < maxCellSize ) ) { // add if s(x) + s(y) < U (only once per each unique pair)
-                    queue.add( nodePair, score( nodePair, ratio ) );
+                queue.add( nodePair, score( nodePair, ratio ) );
             }
         }
     }
