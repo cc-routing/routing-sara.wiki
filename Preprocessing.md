@@ -137,6 +137,17 @@ double generateR(){ // r is with probability a picked randomly from [0,b] and wi
 }
 ```
 
+### `score`
+
+```java
+private double score( NodePair nodePair, double ratio ) { // score({x,y}) = r * (w(x,y)s(x)+w(x,y)s(y)) (minimizing)
+    int edgeWeight = nodePair.getEdgeSize(); // amount of original edges merged into the connecting edge
+    int sourceWeight = nodePair.getSourceSize(); // amount of original nodes merged into the source
+    int targetWeight = nodePair.getTargetSize(); // amount of original nodes merged into the target
+    return -ratio * ( ( edgeWeight / sqrt( sourceWeight ) ) + ( edgeWeight / sqrt( targetWeight ) ) );
+}
+```
+
 ### `initQueue`
 
 ```java
