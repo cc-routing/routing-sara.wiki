@@ -202,7 +202,13 @@ PriorityQueue addPairs( PriorityQueue queue, Node node, long maxCellSize ) {
 ### `merge`
 
 ```java
-todo
+Node merge( Node source, Node target ){
+    Set origNodes = source.getOrigNodes() + target.getOrigNodes();
+    Node node = new Node( origNodes );
+    mergeEdges(); // TODO
+    getGraph().removeNode( source );
+    getGraph().removeNode( target );
+}
 ```
 
 # Common graph building
