@@ -88,9 +88,24 @@ private void increaseFlow( int[] predecessors, int[] pathFlows, int[][] limits, 
 }
 ```
 
-# Partitioning
+# Assembly
 * Builds partitions
 * Combines fragments
+* Uses greedy algorithm
+
+```java
+PriorityQueue queue = initQueue(); // Q = {{x,y}; x,y  V, {x,y}E, s(x)+s(y) < U}
+while( !queue.isEmpty() ){ // while Q is not empty
+    NodePair pair = queue.extractMin(); // pair = Q.pop based on score function:  score({x,y}) = r * (w(x,y)s(x)+w(x,y)s(y)), where r is with probability a picked randomly from [0,b] and with probability 1-a picked randomly from [b,1]
+    queue = clearPairs( queue, pair.source ); // clear pairs before contracting - pairs with the given source and target become invalid (nodes already used)
+    queue = clearPairs( queue, pair.target );
+    Node node = merge(source, target); // contract pair
+    queue = addPairs( queue, node ); // Update score value (with the new r for each iteration) for the adjacent edges (pairs) of the contracted pair (edge) and if the new size s is higher or equal to U, remove pair from P, add new pairs with the contracted node 
+} // End while
+```
+
+## `initQueue`
+
 
 # Common graph building
 * Precomputes partitions in general
