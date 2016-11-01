@@ -151,7 +151,20 @@ private double score( NodePair nodePair, double ratio ) { // score({x,y}) = r * 
 ### `initQueue`
 
 ```java
-todo
+PriorityQueue<NodePair> initQueue( ContractGraph graph, long currentMaxCellSize ) { // Q = {{x,y}; x,y  V, {x,y}E, s(x)+s(y) < U}
+    double ratio = generateR();
+    PriorityQueue queue = new PriorityQueue();
+    for ( Node source : graph.getNodes() ) {
+        for ( Edge edge : node.getEdges() ) {
+            Node target = edge.getOtherNode( source );
+            NodePair nodePair = new NodePair( source, target, edge ); // create all pairs
+            if ( !queue.contains( nodePair ) && ( source.getNodes().size() + target.getNodes().size() < maxCellSize ) ) { // add if s(x) + s(y) < U (only once per each unique pair)
+                    queue.add( nodePair, score( nodePair, ratio ) );
+            }
+        }
+    }
+    return queue;
+}
 ```
 
 ### `clearPairs`
