@@ -119,6 +119,24 @@ while( !queue.isEmpty() ){ // while Q is not empty
 } // End while
 ```
 
+### `generate_r`
+
+```java
+double generateR(){ // r is with probability a picked randomly from [0,b] and with probability 1-a picked randomly from [b,1]
+    double lowerBound;
+    double upperBound;
+    if ( rand.nextDouble() < lowIntervalProbability ) {
+        lowerBound = 0;
+        upperBound = lowerIntervalLimit;
+    } else {
+        lowerBound = lowerIntervalLimit;
+        upperBound = 1;
+    }
+    double interval = upperBound - lowerBound;
+    return rand.nextDouble() * interval + lowerBound;
+}
+```
+
 ### `initQueue`
 
 ```java
