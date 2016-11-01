@@ -93,6 +93,21 @@ private void increaseFlow( int[] predecessors, int[] pathFlows, int[][] limits, 
 * Combines fragments
 * Uses greedy algorithm
 
+## Pseudo-code
+
+```
+P = {{x,y}; x,y  V, {x,y}E, s(x)+s(y) < U} // all pairs of adjacent vertices with combined size lower than U
+Sort P according to (minimizing): score({x,y}) = r * (w(x,y)s(x)+w(x,y)s(y)), where r is with probability a picked randomly from [0,b] and with probability 1-a picked randomly from [b,1]
+While P is not empty
+    pair = P.pop
+    Contract pair
+    Update score value (with the new r for each iteration) for the adjacent edges (pairs) of the contracted pair (edge) and if the new size s is higher or equal to U, remove pair from P
+End While
+Return partition, i.e. in which cell each vertex belongs
+```
+
+## Pseudo-implementation
+
 ```java
 PriorityQueue queue = initQueue(); // Q = {{x,y}; x,y  V, {x,y}E, s(x)+s(y) < U}
 while( !queue.isEmpty() ){ // while Q is not empty
@@ -104,13 +119,29 @@ while( !queue.isEmpty() ){ // while Q is not empty
 } // End while
 ```
 
-## `initQueue`
+### `initQueue`
 
-## `clearPairs`
+```java
+todo
+```
 
-## `merge`
+### `clearPairs`
 
-## `addPairs`
+```java
+todo
+```
+
+### `merge`
+
+```java
+todo
+```
+
+### `addPairs`
+
+```java
+todo
+```
 
 # Common graph building
 * Precomputes partitions in general
