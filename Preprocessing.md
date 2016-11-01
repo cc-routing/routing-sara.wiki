@@ -106,6 +106,11 @@ while( !queue.isEmpty() ){ // while Q is not empty
 
 ## `initQueue`
 
+## `clearPairs`
+
+## `merge`
+
+## `addPairs`
 
 # Common graph building
 * Precomputes partitions in general
