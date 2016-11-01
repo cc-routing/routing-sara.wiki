@@ -182,13 +182,24 @@ PriorityQueue clearPairs( PriorityQueue queue, NodePair origPair, Node origNode 
 }
 ```
 
-### `merge`
+### `addPairs`
 
 ```java
-todo
+PriorityQueue addPairs( PriorityQueue queue, Node node, long maxCellSize ) {
+    double ratio = generateR();
+    for (Edge edge : node.getEdges() ) { // for each possible pair with this node
+        Node neighbor = edge.getOtherNode( node );
+        NodePair nodePair = new NodePair( node, neighbor, edge );
+        if ( nodePair.source.getNodes().size() + nodePair.target.getNodes().size() < currentMaxCellSize ) { // add if the size is lower than limit
+            double newScore = score( nodePair, ratio );
+            queue.add( nodePair, newScore );
+        }
+    }
+    return queue;
+}
 ```
 
-### `addPairs`
+### `merge`
 
 ```java
 todo
