@@ -1,1 +1,1 @@
-Welcome to the Seznam advanced routing algorithm (so called Sara) wiki!
+Welcome to the Seznam advanced routing algorithm (so called **Sara**) wiki!
