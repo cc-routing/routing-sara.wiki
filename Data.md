@@ -39,17 +39,3 @@
 
 # Data flow
 ![Data flow](https://github.com/blahami2/routing-sra/blob/images/wiki/images/data/SRA%20Data%20Flow.png)
-
-## Preprocessing
-
-### Filtering
-
-### Assembly
-
-### Overlay graph
-
-## Query
-
-### CUstomization
-
-### Routing
