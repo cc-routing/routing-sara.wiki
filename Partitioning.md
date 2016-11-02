@@ -210,6 +210,3 @@ Node merge( Node source, Node target ){
     getGraph().removeNode( target );
 }
 ```
-
-# Common graph building
-* Precomputes partitions in general
