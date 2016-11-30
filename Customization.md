@@ -338,11 +338,9 @@ for (int level = 2; level < OverlayBuilder.layerCount; level++) {
 
 * Only groups of subCells were connected for customization.
 * These subGraphs resp. all cells at particular level are connected to form continuous graphs required by routing.
-
 * Cells at level 1 are special because represent both
     * parts of the OverlayGraph at level 1
     * parts of the ZeroGraph at level 0.
-
 * ZeroGraph is connected:
 ```java
 OverLayer layer1 = OverlayBuilder.getLayer(1);
@@ -419,3 +417,33 @@ OverlayNode getMaxEntryNode(SaraNode node, ZeroEdge edge, SaraNode source, SaraN
 }
 ```
 
+## (Dis)connecting top layer cells (=regions)
+* Top layer represents the highest regions used for the routing.
+* Top cells can be countries in Europe or regions in CR.
+
+```java
+void turnTopCells(boolean connection, long[] cellIds) {
+    OverLayer topLayer = OverlayBuilder.getTopLayer();
+    OverlayCell[] cells = topLayer.getCells(cellIds);
+
+    for (OverlayCell cell : cells) {
+        // connection for all borders in cell is set
+        for (OverlayBorder border : cell.getOverlayBorders()) {
+            OverlayLift lift = border.getLift();
+
+            ZeroBorder zeroBorder = lift.getZeroBorder();
+            // connection for L0 zeroBorder in lift is set
+            zeroBorder.setConnection(connection);
+			
+            // connection for all 1-N overlayBorders in lift is set
+            for (OverlayNode node : lift.getLiftNodes()) {
+                OverlayBorder overlayBorder = node.getBorder();
+                overlayBorder.setConnection(connection);
+            }
+        }
+    }
+}
+```
+* This method connects or disconnects all or selected cells (their borders) at the top level and related lower cells borders.
+* This is in-memory representation when only selected regions are available for routing.
+* The entire data model was developed this way to verify this feature for the future development.
