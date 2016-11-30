@@ -194,3 +194,49 @@ for (SaraEdge saraEdge : saraGraph.getEdges()) {
     }
 }
 ```
+
+## Isolated cells are separated
+* Isolated cells have no entry and exit points.
+* Routing is possible only inside the isolated cell.
+```java
+for (OverLayer layer : OverlayBuilder.getLayers()) {
+    for (OverlayCell cell : layer.getCells) {
+        if (cell.exitNodes.count == 0 && cell.entryNodes.count == 0) {
+            layer.cells.remove(cell);
+            layer.isolatedCells.add(cell);
+        }
+    }
+}
+```
+
+## Remove unused layers
+* Layers that contain only one cell are not used for routing and therefore are supressed.
+```java
+while (true) {
+    OverLayer topLayer = OverlayBuiler.getTopLayer();
+    if (topLayer.cellsCount > 1) {
+        return;
+    } else {
+        OverlayBuilder.removeTopLayer();
+    }
+}
+```
+
+## Build cell edges
+* Border edges between Cell1.ExitNode->Cell2.EntryNode has been already defined above.
+* Now OverlayCell exit and entry nodes are used to add matrix of cellEdges inside each cell.
+```java
+for (OverlLayer layer : OverlayBuilder.getLayers()) {
+    for (OverlayCell cell: layer.getCells()) {
+        for (OverlayNode entry : cell.getEntryNodes()) {
+            for (OverlayNode exit : cell.getExitNodes()) {
+                OverlayEdge cellEdge = new OverlayEdge(entry, exit);
+                // cell edge is created but its lengths are not known
+                // there are subject of the customization
+                cell.getOverlayGraph.addEdge(cellEdge);
+            }
+        }
+    }
+}
+```
+* Overlay graphs at all levels are built.
