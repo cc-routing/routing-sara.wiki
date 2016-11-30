@@ -41,7 +41,9 @@
     * OverlayEdge between cells
 				
 #### OverlayGraph at particular level is represented by sequences
+
 * EntryNode - CellEdge - ExitNode - BorderEdge - EntryNode …
+
 ![cell](https://github.com/blahami2/routing-sara/blob/images/wiki/images/SARA_customization_cellExitEntry.png)
 
 ### OverlayLift
@@ -55,3 +57,34 @@
 ### OverlayBorder
 * contains information about one border in L1+ OverlayGraph
 * it is shared by Overlay EntryOverlayEdge and ExitOverlayEdge
+
+## Concept of parallel Borders
+* SaraEdge is a border edge when it starts and ends in diferent cells (at level 1).
+* ONE Sara border edge is always represented in derived ZeroGraph by TWO parallel ZeroBorderEdges:
+    * `exitZeroBorderEdge` and `entryZeroBorderEdge` (level 0)
+
+* Two ZeroBorderEdges generate in higher levels 
+* TWO parallel OverlayBorderEdges for ONEWAY SaraEdge
+    * `exitOverlayEdge1` and `entryOverlayEdge1`
+* and another TWO for DOUBLEWAY SaraEdge
+    * `exitOverlayEdge2` and `entryOverlayEdge2`
+
+### SaraBorderEdge
+![border edge](https://github.com/blahami2/routing-sara/blob/images/wiki/images/SARA_customization_borderEdge.png)
+
+### Disconnected Zero Exit-Entry borders
+![zero](https://github.com/blahami2/routing-sara/blob/images/wiki/images/SARA_customization_zero.png)
+
+* Each pair of border edges exit-entry can be in two modes:
+    1. disconected 
+        * "blind" node is assigned to the exitBorder.targetNode
+        * "blind" node is assigned to the entryBorder.sourceNode
+        * border is blind for routing
+    1. connected
+        * entryBorder.targetNode is assign to the exitBorder.targetNode
+        * exitBorder.sourceNode is assign to the entryBorder.sourceNode
+        * border is available for routing
+
+* Layer itself does not contain any object with the OverlayGraph. OverlayGraph is "split" into cells. 
+* Cell borders can be dynamically dis/connected and form one graph over entire layer or group of subGraphs etc.
+* This conctept is used both for the customization and routing.
