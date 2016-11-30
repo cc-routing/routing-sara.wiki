@@ -3,7 +3,7 @@
     * Routing can be performed in different levels of abstraction
         * We don't want to deal with village streets when routing from Madrid to Moscow 
         * We want to travel via higher level of abstraction
-    * This allows computations to be less dependent on the actual distance (theory)
+    * This allows computations to be less dependent on the actual distance (in theory)
     * Major routes can be precomputed
 * Such preprocessing must follow certain criteria
     * Minimize the number of border edges
