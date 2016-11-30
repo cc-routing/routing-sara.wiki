@@ -1,6 +1,6 @@
 # Overlay graph
-* Builds higher layers (level 1..N) from cell partitions (level 0)
-* Creates new edges at layer X -> shortcuts calculated from routes in layer X-1
+* Overlay uses cell partition and builds higher layers (level 1..N) over basic routing graph (level 0).
+* Some Edges in OverlayGraph at layer N represent shortcuts calculated from routes in layer N-1.
 
 ## Overlay data structures
 ![data](https://github.com/blahami2/routing-sara/blob/images/wiki/images/SARA_customization_data.png)
