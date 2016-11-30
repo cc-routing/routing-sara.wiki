@@ -2,12 +2,18 @@ Welcome to the Seznam advanced routing algorithm (so called **Sara**) wiki!
 
 # Table of content
 - [Home](https://github.com/blahami2/routing-sara/wiki)
+- [Introduction](https://github.com/blahami2/routing-sara/wiki/Introduction)
+    - [Brief intro](https://github.com/blahami2/routing-sara/wiki/Introduction#brief-intro)
+    - [Features](https://github.com/blahami2/routing-sara/wiki/Introduction#features)
+    - [Possible extensions](https://github.com/blahami2/routing-sara/wiki/Introduction#extensions)
 - [Data](https://github.com/blahami2/routing-sara/wiki/Data)
     - [Format](https://github.com/blahami2/routing-sara/wiki/Data#data-format)
     - [Flow](https://github.com/blahami2/routing-sara/wiki/Data#data-flow)
 - [Partitioning](https://github.com/blahami2/routing-sara/wiki/Partitioning)
+    - [Introduction](https://github.com/blahami2/routing-sara/wiki/Partitioning#introduction)
     - [Graph reduction](https://github.com/blahami2/routing-sara/wiki/Partitioning#graph-reduction)
     - [Assembly](https://github.com/blahami2/routing-sara/wiki/Partitioning#assembly)
+    - [Tips](https://github.com/blahami2/routing-sara/wiki/Partitioning#improvement-tips)
 - [Customization](https://github.com/blahami2/routing-sara/wiki/Customization)
     - [Overlay Graph](https://github.com/blahami2/routing-sara/wiki/Customization#overlay-graph)
     - [Building OverLayers](https://github.com/blahami2/routing-sara/wiki/Customization#building-overlayers)
