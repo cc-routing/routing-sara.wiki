@@ -8,6 +8,7 @@
         * Precomputes data for a concrete metric
         * Much faster than partitioning
 * Algorithm then works on the preprocessed data and efficiently searches for route
+    * See [query](https://github.com/blahami2/routing-sara/wiki/Query)
 
 # Features
 * Map-routing
