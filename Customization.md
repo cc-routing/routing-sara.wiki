@@ -127,10 +127,70 @@ for (SaraNode node : saraGraph.getNodes()) {
 * for cells at levels 2-N sub-cells at level N-1 are collected:
 
 ```java
-for (int level = 1; level < OverlayBuilder.layerCount - 1) {
+for (int level = 1; level < OverlayBuilder.layerCount - 1; level++) {
     Overlay layer = OverlayBuilder.getLayer(level);
     for (OverlayCell cell : layer.getCells()) {
         cell.getParentCell.add(cell);
+    }
+}
+```
+
+## Find border edges in SaraGraph
+* core function for overlay graph building
+* checks levels where SaraEdge is a border edge:
+
+```java
+for (SaraEdge saraEdge : saraGraph.getEdges()) {
+    // get level 1 cells for source and target nodes of sara edge
+    OverlayCell sourceCell = OverlayBuilder.getOverlayCell(saraEdge.getSourceNode().getParentCell());
+    OverlayCell targetCell = OverlayBuilder.getOverlayCell(saraEdge.getTargetNode().getParentCell());
+
+    // check for zero border at level 1
+    if (sourceCell == targetCell) {
+        // edge is inside cell at level 1
+        ZeroEdge zeroEdge = new ZeroEdge(saraEdge);
+        sourceCell.zeroGraph.add(zeroEdge)
+    } else {
+        // edges is border between cells at level 1
+        // border SaraEdge is represent by 2 pararel blind ZeroEdges
+        ZeroNode blindExitTarget = new ZeroNode(saraEdge.targetNode);
+        ZeroEdge zeroExit = new ZeroEdge(saraEdge.sourceNode, blindExitTarget)
+		
+        ZeroNode blindEntrySource = new ZeroNode(saraEdge.sourceNode);
+        ZeroEdge zeroEntry = new ZeroEdge(blindEntrySource, saraEdge.targetNode);
+
+        // 1 SaraEdge is converted to 2 zeroEdges 
+        // and becomes part of two zeroGraphs in neighbouring cells:
+        sourceCell.zeroGraph.add(zeroExit);
+        targetCell.zeropGraph.add(zeroEntry);
+
+        // exntry + exit share ZeroBorder data
+        ZeroBoder zeroBorder = new ZeroBoder(zeroExit, zeroEntry)
+
+        // create and check Overlay borders at levels 1+
+        for (OverLayer layer : OverlayBuilder.layers) {
+            // forward direction: SaraEdge source->target 
+            OverlayEdge overExit1 = sourceCell.addExitBorder(zeroExit);
+            OverlayEdge overEntry1 = targetCell.addEntryBorder(zeroEntry);
+            OverlayBorder overBorder1 = new OverlayBorder(overExit1, overEntry1);
+			
+            if (saraEdge.isDoubleWay())	{
+                // backward direction: SaraEdge target->source
+                OverlayEdge overExit2 = sourceCell.addExitBorder(zeroEntry);
+                OverlayEdge overEntry2 = targetCell.addEntryBorder(zeroExit);
+                OverlayBorder overBorder2 = new OverlayBorder(overExit2, overEntry2);
+            }
+
+            sourceCell = sourceCell.getParent();
+            targetCell = targetCell.getParent();
+
+            if (sourceCell == targetCell) {
+	        // saraEdge is inside the cell at higher level
+                return;
+            } else {
+                // continue: saraEdge represents border between cells at higher level
+	    }
+        }
     }
 }
 ```
