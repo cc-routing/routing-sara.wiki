@@ -330,5 +330,92 @@ for (int level = 2; level < OverlayBuilder.layerCount; level++) {
     }
 }
 ```
+* All layers are now customized.
 
 # Routing
+
+## Connecting Overlayer graphs
+
+* Only groups of subCells were connected for customization.
+* These subGraphs resp. all cells at particular level are connected to form continuous graphs required by routing.
+
+* Cells at level 1 are special because represent both
+    * parts of the OverlayGraph at level 1
+    * parts of the ZeroGraph at level 0.
+
+* ZeroGraph is connected:
+```java
+OverLayer layer1 = OverlayBuilder.getLayer(1);
+for (OverlayCell cell : layer1.getCells()) {
+    for (ZeroBorder border : cell.getZeroBorders()) {
+        border.setConnected();
+    }
+}
+```
+* All OverlayGraphs are connected:
+```java
+for (Overlayer layer : OverlayBuilder.getLayers()) {
+    for (OverlayCell cell : layer.getCells()) {
+        for (OverlayBorder border: cell.getOverlayBorders()) {
+            border.setConnected();
+        }	
+    }
+}
+```
+* Now OverlayGraph is ready for routing.
+
+## Support for routing
+* Function provided by OverlayBuilder for rouiting is:
+    * `OverlayNode getMaxEntryNode(SaraNode node, ZeroEdge edge, SaraNode source, SaraNode target);`
+* It returns the entry SaraNode of the highest layer that is available for routing.
+* Routing uses outgoing CellEdge shortcuts in Dijkstra for the routing search.
+* The similar applies for:
+    * `OverlayNode getMaxExitNode(SaraNode node, ZeroEdge edge, SaraNode source, SaraNode target);`
+    * in the case of the backward routing in bidirectional Dijkstra.
+
+```java
+OverlayNode getMaxEntryNode(SaraNode node, ZeroEdge edge, SaraNode source, SaraNode target) {
+    ZeroBorder border = edge.getZeroBorder();
+
+    if (border == null || !border.isConnected()) {
+        return null;
+    }
+
+    OverlayLift lift = null;
+
+    if (edge.getTarget() == node) {
+        lift = border.getEntry1();
+    } else {
+        lift = border.getEntry2();
+    }
+
+    OverlayNode max = lift.getNode(level:=1);
+
+    Cell sourceCell = source.getParent();
+    Cell targetCell = target.getParent();
+
+    int level = 0;
+
+    while (true) {
+        level++;
+
+        if (node.isMyCell(sourceCell) || node.isMyCell(targetCell)  || sourceCell == targetCell) {
+            return max;
+        }
+    
+        max = node;
+	if (level == OverlayBuilder.layerCount) {
+            return max;
+        }
+
+        node = node.getUpperNode();
+        if (node == null) {
+            return max;
+        }
+
+        sourceCell = sourceCell.getParent();
+        targetCell = targetCell.getParent();
+    }
+}
+```
+
