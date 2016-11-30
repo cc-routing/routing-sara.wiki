@@ -1,1 +1,22 @@
 Welcome to the Seznam advanced routing algorithm (so called **Sara**) wiki!
+
+# Table of content
+- [Home](https://github.com/blahami2/routing-sara/wiki)
+- [Data](https://github.com/blahami2/routing-sara/wiki/Data)
+    - [Format](https://github.com/blahami2/routing-sara/wiki/Data#data-format)
+    - [Flow](https://github.com/blahami2/routing-sara/wiki/Data#data-flow)
+- [Partitioning](https://github.com/blahami2/routing-sara/wiki/Partitioning)
+    - [Graph reduction](https://github.com/blahami2/routing-sara/wiki/Partitioning#graph-reduction)
+    - [Assembly](https://github.com/blahami2/routing-sara/wiki/Partitioning#assembly)
+- [Customization](https://github.com/blahami2/routing-sara/wiki/Customization)
+    - [Overlay Graph](https://github.com/blahami2/routing-sara/wiki/Customization#overlay-graph)
+    - [Building OverLayers](https://github.com/blahami2/routing-sara/wiki/Customization#building-overlayers)
+    - [Customization](https://github.com/blahami2/routing-sara/wiki/Customization#customization)
+    - [Routing](https://github.com/blahami2/routing-sara/wiki/Customization#routing)
+- [Query](https://github.com/blahami2/routing-sara/wiki/Query)
+    - [Query](https://github.com/blahami2/routing-sara/wiki/Query#query)
+    - [Multilevel Dijkstra](https://github.com/blahami2/routing-sara/wiki/Query#multilevel-dijkstra)
+    - [Unpacker](https://github.com/blahami2/routing-sara/wiki/Query#unpacker)
+- [Testing](https://github.com/blahami2/routing-sara/wiki/Testing)
+    - [Preprocessing](https://github.com/blahami2/routing-sara/wiki/Testing#preprocessing)
+    - [Query](https://github.com/blahami2/routing-sara/wiki/Testing#query)
