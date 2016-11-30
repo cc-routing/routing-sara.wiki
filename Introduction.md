@@ -16,6 +16,9 @@
 * Multiple metrics (length, time, ...)
 * Routing over multiple regions (states)
 
-# Extensions
+# Possible extensions and improvements
 * Persistent-memory based model (currently RAM-based)
+* Efficiency improvement
+* Memory-consumption improvement
+* Tours
 * Etc.
