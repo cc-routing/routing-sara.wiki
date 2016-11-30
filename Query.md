@@ -84,3 +84,76 @@ while BQ is not empty or OQ is not empty
 end while
 return unpack(F, P)
 ```
+
+# Unpacker
+* The functionality of unpacker depends on the available information about shortcuts:
+    * The worst case (Recursive unpacker): no additional information about a shortcut,
+    * The best case (Unpacker from memory): a complete information, i.e. each shortcut carries a sequence of basic edges.
+* One can balance these two cases according to desired behavior, i.e. trade-off between time performance and memory requirements.
+
+## Recursive unpacker
+```pascal
+Input: basic graph G(V,E), overlay graphs LX(V,E), map of predecessors P, final state F{node,edge}, metric M
+
+C = F
+While C is not null
+    If C.edge ∈ G
+        Route.addAsFirst(C.edge)
+    Else
+        S = C
+        C = P(C)
+        unpackHighLevels(C.level, C.edge, S.edge)
+    End If
+    C = P(C);
+End while
+return Route
+
+//
+Sub unpackHighLevels(level, fromE, toE)
+    If level = 1
+        unpackLowestLevel(fromE, toE)
+    Else
+        res = Dijkstra(Llevel - 1, fromE, toE)
+        For each unique subsequent edge pair{E2, E1} of res in reverse direction
+            unpackHighLevels(level – 1, E1, E2)
+        End for
+    End If
+End Sub
+
+//
+Sub unpackLowestLevel(fromE, toE)
+    res = Dijkstra(L1, fromE, toE)
+    For each edge E of res in reverse direction
+        Route.addAsFirst(E)
+    End for
+End Sub
+```
+
+## Unpacker from memory
+```pascal
+Input: basic graph G(V,E), overlay graphs LX(V,E), map of predecessors P, final state F
+
+C = F
+While C is not null
+    If C.edge ∈ G
+        Route.addAsFirst(C.edge)
+    Else
+        unpackOverlayEdge(C.edge)
+    End If
+    C = P(C);
+End while
+return Route
+
+//
+Sub unpackOverlayEdge(O)
+    If O.level = 1
+        For each edge E from O.basicSequence in reverse direction
+            Route.addAsFirst(E)
+        End For
+    Else If O.level > 1
+        For each edge E from O.overlaySequence in reverse direction
+            unpackOverlayEdge(E)
+        End For	 
+    End If
+End Sub
+```
