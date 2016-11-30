@@ -43,3 +43,15 @@
 #### OverlayGraph at particular level is represented by sequences
 * EntryNode - CellEdge - ExitNode - BorderEdge - EntryNode …
 ![cell](https://github.com/blahami2/routing-sara/blob/images/wiki/images/SARA_customization_cellExitEntry.png)
+
+### OverlayLift
+* represents vertical connection among layers
+* enables to navigate among OverlayCells and its Nodes and Edges among different layers
+
+### ZeroBorder
+* contains OverlayLifts and other information about one border in L0 ZeroGraph
+* it is shared by Zero EntryZeroEdge and ExitZeroEdge
+
+### OverlayBorder
+* contains information about one border in L1+ OverlayGraph
+* it is shared by Overlay EntryOverlayEdge and ExitOverlayEdge
