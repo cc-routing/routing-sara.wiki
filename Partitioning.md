@@ -1,4 +1,4 @@
-# Intro
+# Introduction
 * The purpose of preprocessing is to create a hierarchical structure of the map data
     * Routing can be performed in different levels of abstraction
         * We don't want to deal with village streets when routing from Madrid to Moscow 
@@ -19,9 +19,12 @@
 # Graph reduction
 * Reduces graph size
 * Preserves graph structure
+* Creates clusters of nodes with maximal node count and minimal outer-edge count
 
 ## Minimal cuts filtering algorithm
-
+* Creates clusters based on multiple minimal cuts
+    * Searches for multiple minimal cuts
+    * Uses all the minimal cuts to cut the network into small clusters of nodes
 ```java
 while (Q.notEmpty()) {
     node = Q.pop();
@@ -37,6 +40,10 @@ while (Q.notEmpty()) {
 ```
 
 ### S-T minimal-cut
+* Algorithm for finding the minimal cut between points S and T
+    * Smallest cut possible that disconnects S from T
+    * Also max-flow algorithm
+
 #### Ford-Fulkerson algorithm
 **CAUTION! Add/substract 1 to predecessors, see condition in the increaseFlow method: predecessor[] > 0**
 ```java
@@ -228,3 +235,25 @@ Node merge( Node source, Node target ){
     getGraph().removeNode( target );
 }
 ```
+
+# Improvement tips
+
+## Filtering
+
+### Simple cases
+* There are some trivial cut cases which could be handled before the actual filtering begins
+* Such cases might improve the performance
+
+## Assembly
+
+### Local search
+* In each step
+    * Try to search locally for a better solution
+    * Otherwise use the first solution greedy algorithm provides
+
+### Multiple runs
+* Assembly is a randomized algorithm
+* Perform it multiple times, select the best result
+
+### Genetic algorithm
+* Use genetic algorithm in order to find a sub-optimal result
