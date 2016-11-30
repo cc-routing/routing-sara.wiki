@@ -185,11 +185,11 @@ for (SaraEdge saraEdge : saraGraph.getEdges()) {
             targetCell = targetCell.getParent();
 
             if (sourceCell == targetCell) {
-	        // saraEdge is inside the cell at higher level
+                // saraEdge is inside the cell at higher level
                 return;
             } else {
                 // continue: saraEdge represents border between cells at higher level
-	    }
+            }
         }
     }
 }
