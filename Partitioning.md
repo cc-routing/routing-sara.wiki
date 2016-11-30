@@ -1,3 +1,21 @@
+# Intro
+* The purpose of preprocessing is to create a hierarchical structure of the map data
+    * Routing can be performed in different levels of abstraction
+        * We don't want to deal with village streets when routing from Madrid to Moscow 
+        * We want to travel via higher level of abstraction
+    * This allows computations to be less dependent on the actual distance (theory)
+    * Major routes can be precomputed
+* Such preprocessing must follow certain criteria
+    * Minimize the number of border edges
+        * Precomputation searches for K_n routes for each cell in the given layer
+            * We want to perform as few computations as possible
+            * Every shortcuts increases both memory and time complexity
+    * Maximize the model complexity
+        * Query uses precomputed data
+            * We want to have as much precomputed data as possible
+    * We want to find optimum
+        * Both criteria work against each other
+
 # Graph reduction
 * Reduces graph size
 * Preserves graph structure
