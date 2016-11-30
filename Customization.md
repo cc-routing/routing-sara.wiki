@@ -88,3 +88,49 @@
 * Layer itself does not contain any object with the OverlayGraph. OverlayGraph is "split" into cells. 
 * Cell borders can be dynamically dis/connected and form one graph over entire layer or group of subGraphs etc.
 * This conctept is used both for the customization and routing.
+
+# Building OverLayers
+* `SaraGraph` input is used to build overlays.
+
+## Create layers
+```java
+// all SaraNodes contain same number of parent Cells
+SaraNode firstNode = saraGraph.getFirstNode();
+// level 1 cell:
+Cell cell = firstNode.getCell();
+int level = 0;	
+while (cell != null) {
+    level++;
+    OverlayBuilder.addLayer(level);
+    // level 2+ cells
+    cell = cell.getParentCell();
+}
+```
+
+## Collect cells for layers
+```java
+for (SaraNode node : saraGraph.getNodes()) {
+    Overlacell = node.getCell();
+    int level = 1;
+    while (cell != null) {
+        OverLayer layer = OverlayBuilder.getLayer(level);
+        if (!layer.contains(cell)) {
+            layer.addCell(cell)
+        }
+        cell = cell.getParentCell();
+        level++;
+    }
+}
+```
+
+## Collect sub-cells
+* for cells at levels 2-N sub-cells at level N-1 are collected:
+
+```java
+for (int level = 1; level < OverlayBuilder.layerCount - 1) {
+    Overlay layer = OverlayBuilder.getLayer(level);
+    for (OverlayCell cell : layer.getCells()) {
+        cell.getParentCell.add(cell);
+    }
+}
+```
