@@ -41,3 +41,7 @@ See https://github.com/blahami2/routing-tester
 - Bigger cell size leads to fewer cut edges, which leads to better performance accross cells, but also to worse performance inside a cell, test both at the same time and find minimum!
 
 # Query
+- Test query time/performance
+
+1. Generate dataset (see [generating dataset](https://github.com/blahami2/routing-tester/wiki/Generating-test-dataset))
+1. Compare algorithms (see [compare algorithms](https://github.com/blahami2/routing-tester/wiki/Comparing-algorithms))
