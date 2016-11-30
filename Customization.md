@@ -240,3 +240,45 @@ for (OverlLayer layer : OverlayBuilder.getLayers()) {
 }
 ```
 * Overlay graphs at all levels are built.
+
+# Customization
+* Overlay BorderEdges lengths are identical with underlying ZeroEdges resp. SaraEdges.
+* These lengths are taken from the input SaraGraph.
+* CellEdges (inside cell) lengths at level N must be calculated from sub-graphs at each cell.
+
+## First layer customization
+* Each cell at level 1 conatains ZeroSubGraph
+    * represents part of the SaraGraph from level 0 "split" by cells
+* This ZeroSubgraph is used to customize related CellEdges.
+
+```java
+OverLayer layer1 = OverlayBuilder.getLayer(1);
+
+for (OverlayCell cell : layer1.getCells())
+{
+	for (OverlayNode overlayEntry : cell.getEntryNodes())
+	{
+		OverlayLift entryLift = overlayEntry.getLift();
+
+		//routing is implemented via ZeroEdges in code
+		ZeroNode zeroSubEntry = entryLift.getZeroNode();
+
+		// implemented via overlayEntry.getOutgoingEdges() in code;
+		for (OverlayNode overlayExit : cell.getExitNodes())
+		{
+			OverlayLift exitLift = overlayExit.getLift();
+			ZeroNode zeroSubExit = exitLift.getZeroNode();
+
+			OverlayEdge cellEdge = cell.overlayGraph.getEdge(overlayEntry, overlayExit);
+
+			for (Metric metric : OverlayBuilder.getMetric())
+			{
+				// level 1 lengths are caluculated from ZeroSubGraph
+				// ZeroGraph takes lengths from input SaraGraph
+				double length = DijkstraRouter.route(metric, zeroSubEntry, zeroSubExit);
+				cellEdge.setLength(metric, length);
+			}
+		}
+	}
+}
+```
