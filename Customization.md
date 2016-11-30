@@ -282,3 +282,53 @@ for (OverlayCell cell : layer1.getCells())
 	}
 }
 ```
+
+## Sub-cells are connected
+* Borders between cells are disconnected by default after OverLayers are built.
+* SubCells in each cell at levels 2-N are connected to form subGraphs for customization.
+```java
+for (int level = 2; level < OverlayBuilder.layerCount; level++) {
+    Overlayer layer = OverlayBuilder.getLayer(level);
+    for (OverlayCell cell : layer.getCells()) {
+        for (OverlayCell subCell : cell.subCells) {
+            subCell.setConnected();
+        }
+    }
+}
+```
+
+## Higher Layers customization
+* CellEdges for each cell at level 2-N are customized using OverlaySubGraph formed in previous step by connected subCells.
+```java
+for (int level = 2; level < OverlayBuilder.layerCount; level++) {
+    Overlayer layer = OverlayBuilder.getLayer(level);
+
+    for (OverlayCell cell : layer.getCells()) {
+        for (OverlayNode entry : cell.getEntryNodes()) {
+            OverlayLift entryLift = entry.getLift();
+			
+            // route start node is taken from level - 1
+            OverlayNode subEntry = entryLift.getSubNode(entry);
+
+            // in code implemented via overlayEntry.getOutgoingEdges();
+            for (OverlayNode exit : cell.getExitNodes()) {
+                OverlayLift exitLift = exit.getLift();
+
+                // route end node is taken from level - 1
+                OverlayNode subExit = exitLift.getSubNode(exit);
+
+                OverlayEdge cellEdge = cell.overlayGraph.getEdge(entry, exit);
+
+                for (Metric metric : OverlayBuilder.getMetric()) {
+                    // level 2+ lengths are caluculated from OverlaySubGraph
+                    // lengths calculated for CellEdges at level-1 are used in routing
+                    double length = DijkstraRouter.route(metric, subEntry, subExit);
+                    cellEdge.setLength(metric, length);
+                }
+            }
+        }
+    }
+}
+```
+
+# Routing
