@@ -20,68 +20,68 @@ OD = {} // set of tentative distances for pairs(node ∈ LX, edge ∈ G)
 P = {} // map of predecessor pairs(node ∈ G ∪ LX, edge ∈ G)
 F = null // final pair(node ∈ G, edge ∈ G)
 
-while BQ is not empty or OQ is not empty
+While BQ is not empty or OQ is not empty
     //routing on the basic graph
-    if OQ is empty or (BQ is not empty and BQ.minVal < OQ.minVal)
+    If OQ is empty or (BQ is not empty and BQ.minVal < OQ.minVal)
         R = BQ.extractMin
         CBS.add(R)
         //end condition
-        if t = R.node
+        If t = R.node
             F = R
-        end if
-        for each outgoing edge E of R.node
+        End If
+        For each outgoing edge E of R.node
             levelNode = getMaxLevelNode(E.targetNode, E, s, t)
-            if levelNode is not null
-                if COS does not contain {levelNode, E}
+            If levelNode is not null
+                If COS does not contain {levelNode, E}
                     dist = BD(R)+ M(E) + T(R.node,R.edge,E)
-                    if (dist) < OD({levelNode, E})
+                    If (dist) < OD({levelNode, E})
                         P({levelNode, E}) = R
                         OQ.decreaseKey({levelNode, E}, dist)
                         OD({levelNode, E}) = dist
-                    end if
-                end if
-            else	
-                if CBS does not contain {E.targetNode, E}
+                    End If
+                End If
+            Else	
+                If CBS does not contain {E.targetNode, E}
                     dist = BD(R)+ M(E) + T(R.node,R.edge,E)
-                    if (dist) < BD({E.targetNode, E})
+                    If (dist) < BD({E.targetNode, E})
                         P({E.targetNode, E}) = R
                         BQ.decreaseKey({E.targetNode, E}, dist)
                         BD({E.targetNode, E}) = dist
-                    end if
-                end if				
-            end if 
-        end for
+                    End If
+                End If				
+            End If 
+        End For
     //routing on the overlay graph
-    else
+    Else
         R = OQ.extractMin
         COS.add(R)
         For each outgoing edge E of R.node
             C = border edge outgoing from the shortcut E
             levelNode = getMaxLevelNode(C.targetNode, C, s, t)
-            if levelNode is not null
-                if COS does not contain {levelNode, C}
+            If levelNode is not null
+                If COS does not contain {levelNode, C}
                     dist = OD(R) + M(E) + M(C)
-                    if dist < OD({levelNode, C})
+                    If dist < OD({levelNode, C})
                         P({E.targetNode, E}) = R
                         P({levelNode, C}) = {E.targetNode, E}
                         OQ.decreaseKey({levelNode, C}, dist)
                         OD({levelNode, C}) = dist
-                    end if
-                end if
-            else	
-                if CBS does not contain {C.targetNode, C}
+                    End If
+                End If
+            Else	
+                If CBS does not contain {C.targetNode, C}
                     dist = OD(R) + M(E) + M(C)
-                    if dist < BD({C.targetNode, C})
+                    If dist < BD({C.targetNode, C})
                         P({E.targetNode, E}) = R
                         P({C.targetNode, C}) = {E.targetNode, E}
                         BQ.decreaseKey({C.targetNode, C}, dist)
                         BD({C.targetNode, C}) = dist
-                    end if
-                end if				
-            end if 
-        end for
-    end if
-end while
+                    End If
+                End If				
+            End If 
+        End For
+    End If
+End While
 return unpack(F, P)
 ```
 
@@ -105,7 +105,7 @@ While C is not null
         unpackHighLevels(C.level, C.edge, S.edge)
     End If
     C = P(C);
-End while
+End While
 return Route
 
 //
@@ -116,7 +116,7 @@ Sub unpackHighLevels(level, fromE, toE)
         res = Dijkstra(Llevel - 1, fromE, toE)
         For each unique subsequent edge pair{E2, E1} of res in reverse direction
             unpackHighLevels(level – 1, E1, E2)
-        End for
+        End For
     End If
 End Sub
 
@@ -125,7 +125,7 @@ Sub unpackLowestLevel(fromE, toE)
     res = Dijkstra(L1, fromE, toE)
     For each edge E of res in reverse direction
         Route.addAsFirst(E)
-    End for
+    End For
 End Sub
 ```
 
@@ -141,7 +141,7 @@ While C is not null
         unpackOverlayEdge(C.edge)
     End If
     C = P(C);
-End while
+End While
 return Route
 
 //
