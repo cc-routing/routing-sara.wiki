@@ -1,3 +1,6 @@
+# OSM
+* More on OSM data [here](https://github.com/blahami2/routing/wiki/OSM)
+
 # Data format
 
 ## Temporary (SQLite)
