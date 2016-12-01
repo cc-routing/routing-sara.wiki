@@ -53,8 +53,8 @@
 
 ### ZeroBorder
 * contains 4 OverlayLifts over border nodes: 
-   edge in forward direction: exit1 lift over source node + entry1 lift over target node
-   edge in backward direction: exit2 lift over target node + entry2 lift over source node
+    * edge in forward direction: exit1 lift over source node + entry1 lift over target node
+    * edge in backward direction: exit2 lift over target node + entry2 lift over source node
 * + other information about one border in L0 ZeroGraph
 * it is shared by Zero EntryZeroEdge and ExitZeroEdge
 
