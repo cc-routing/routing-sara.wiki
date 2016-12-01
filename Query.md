@@ -4,13 +4,13 @@
 * Cells introduce the shortcuts (i.e. the sequence of edges) which allows to go through the cell from an entry border node to an exit border node without processing inner cell nodes.
 * MLD tries to reach the highest possible level as soon as possible to significantly reduce the search space (relaxing long shortcuts instead of basic edges) by ignoring uninteresting nodes for the given route (see Fig. 1).
 ![multileverl](https://github.com/blahami2/routing-sara/blob/images/wiki/images/data/mld.png)
-Figure 1: MLD search graph. Cells are darker for higher levels while white cells represent the fragment of basic graph.
+_Figure 1: MLD search graph. Cells are darker for higher levels while white cells represent the fragment of basic graph._
 * The found route has to be unpacked at the end since it consists of shortcuts
 
 # Multilevel Dijkstra
 
 ```pascal
-Input: basic graph G(V,E), overlay graphs LX(V,E), metric M, turn costs T, source node s, target node t
+Input: basic graph G(V,E), overlay graphs L_X(V,E), metric M, turn costs T, source node s, target node t
 
 CBS = {} // set of closed pairs(node ∈ G, edge ∈ G)
 COS = {} // set of closed pairs(node ∈ L_X, edge ∈ G) 
