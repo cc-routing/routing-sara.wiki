@@ -4,6 +4,7 @@
 * Cells introduce the shortcuts (i.e. the sequence of edges) which allows to go through the cell from an entry border node to an exit border node without processing inner cell nodes.
 * MLD tries to reach the highest possible level as soon as possible to significantly reduce the search space (relaxing long shortcuts instead of basic edges) by ignoring uninteresting nodes for the given route (see Fig. 1).
 ![multileverl](https://github.com/blahami2/routing-sara/blob/images/wiki/images/data/mld.png)
+Figure 1: MLD search graph. Cells are darker for higher levels while white cells represent the fragment of basic graph.
 * The found route has to be unpacked at the end since it consists of shortcuts
 
 # Multilevel Dijkstra
@@ -12,12 +13,12 @@
 Input: basic graph G(V,E), overlay graphs LX(V,E), metric M, turn costs T, source node s, target node t
 
 CBS = {} // set of closed pairs(node ∈ G, edge ∈ G)
-COS = {} // set of closed pairs(node ∈ LX, edge ∈ G) 
+COS = {} // set of closed pairs(node ∈ L_X, edge ∈ G) 
 BQ = {} // set of pairs(node ∈ G, edge ∈ G) to be relaxed
-OQ = {} // set of pairs(node ∈ LX, edge ∈ G) to be relaxed
+OQ = {} // set of pairs(node ∈ L_X, edge ∈ G) to be relaxed
 BD = {} // set of tentative distances for pairs(node ∈ G, edge ∈ G)
-OD = {} // set of tentative distances for pairs(node ∈ LX, edge ∈ G)
-P = {} // map of predecessor pairs(node ∈ G ∪ LX, edge ∈ G)
+OD = {} // set of tentative distances for pairs(node ∈ L_X, edge ∈ G)
+P = {} // map of predecessor pairs(node ∈ G ∪ L_X, edge ∈ G)
 F = null // final pair(node ∈ G, edge ∈ G)
 
 While BQ is not empty or OQ is not empty
@@ -93,7 +94,7 @@ return unpack(F, P)
 
 ## Recursive unpacker
 ```pascal
-Input: basic graph G(V,E), overlay graphs LX(V,E), map of predecessors P, final state F{node,edge}, metric M
+Input: basic graph G(V,E), overlay graphs L_X(V,E), map of predecessors P, final state F{node,edge}, metric M
 
 C = F
 While C is not null
@@ -113,7 +114,7 @@ Sub unpackHighLevels(level, fromE, toE)
     If level = 1
         unpackLowestLevel(fromE, toE)
     Else
-        res = Dijkstra(Llevel - 1, fromE, toE)
+        res = Dijkstra(L_(level - 1), fromE, toE)
         For each unique subsequent edge pair{E2, E1} of res in reverse direction
             unpackHighLevels(level – 1, E1, E2)
         End For
@@ -122,7 +123,7 @@ End Sub
 
 //
 Sub unpackLowestLevel(fromE, toE)
-    res = Dijkstra(L1, fromE, toE)
+    res = Dijkstra(L_1, fromE, toE)
     For each edge E of res in reverse direction
         Route.addAsFirst(E)
     End For
@@ -131,7 +132,7 @@ End Sub
 
 ## Unpacker from memory
 ```pascal
-Input: basic graph G(V,E), overlay graphs LX(V,E), map of predecessors P, final state F
+Input: basic graph G(V,E), overlay graphs L_X(V,E), map of predecessors P, final state F
 
 C = F
 While C is not null
