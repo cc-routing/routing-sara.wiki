@@ -44,7 +44,7 @@
 
 * EntryNode - CellEdge - ExitNode - BorderEdge - EntryNode …
 
-![cell](https://github.com/blahami2/routing-sara/blob/images/wiki/images/SARA-customization-cellExitEntry.png)
+![cell](https://github.com/blahami2/routing-sara/blob/images/wiki/images/SARA_customization_cellExitEntry.png)
 
 ### OverlayLift
 * represents vertical connection among layers
