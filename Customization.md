@@ -7,7 +7,7 @@
 ### OverlayBuilder
 * represents OverlayGraph
 * root class, controls all functionality for Overlay, Customization and Routing support
-* contains Collection`<OverLayer>`
+* contains Collection&lt;OverLayer&gt;
 	
 ### SaraGraph<SaraNode, SaraEdge>
 * the input for the OverlayBuilder
