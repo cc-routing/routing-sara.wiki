@@ -5,21 +5,21 @@
 ## Overlay data structures
 ![data](https://github.com/blahami2/routing-sara/blob/images/wiki/images/SARA_customization_data.png)
 ### OverlayBuilder
-* represents OverlayGraph
+* represents entire OverlayGraph
 * root class, controls all functionality for Overlay, Customization and Routing support
 * contains Collection&lt;OverLayer&gt;
 	
-### SaraGraph<SaraNode, SaraEdge>
+### SaraGraph&lt;SaraNode, SaraEdge&gt;
 * the input for the OverlayBuilder
 * each SaraNode contains reference to parent (Partition)Cells created by preprocessing
 
-### ZeroGraph<ZeroNode, ZeroEdge>
+### ZeroGraph&lt;ZeroNode, ZeroEdge&gt;
 * ZeroGraph represents layer 0
 * extends SaraGraph and adds data structures and functionality required by Overlay
 	
 ### OverLayer
-* represents layer for levels 1-N
-* contains Collection<OverlayCells>
+* represents one layer for levels 1-N
+* contains Collection&lt;OverlayCells&gt;
 	
 ### OverlayCell
 * encapsulates SaraNode.PartitionCell
@@ -28,7 +28,7 @@
 #### Cells at level 1 contain SubZeroGraph 
 * part of the SaraGraph converted to ZeroGraph for the Cell at layer 1
 	
-#### Cells at levels 1-N contain unidirectional SubOverlayGraph
+#### Cells at levels 1-N contain directed SubOverlayGraph
 * part of the OverlayGraph for the Cell at layer N
 	
 #### Two OverlayEdges are distinguished in this documentation to describe the OverlayGraph:
@@ -49,9 +49,13 @@
 ### OverlayLift
 * represents vertical connection among layers
 * enables to navigate among OverlayCells and its Nodes and Edges among different layers
+* contains Collection&lt;OverlayNodes&gt; in different layer over one border ZeroNode
 
 ### ZeroBorder
-* contains OverlayLifts and other information about one border in L0 ZeroGraph
+* contains 4 OverlayLifts over border nodes: 
+   edge in forward direction: exit1 lift over source node + entry1 lift over target node
+   edge in backward direction: exit2 lift over target node + entry2 lift over source node
+* + other information about one border in L0 ZeroGraph
 * it is shared by Zero EntryZeroEdge and ExitZeroEdge
 
 ### OverlayBorder
@@ -63,7 +67,7 @@
 * ONE Sara border edge is always represented in derived ZeroGraph by TWO parallel ZeroBorderEdges:
     * `exitZeroBorderEdge` and `entryZeroBorderEdge` (level 0)
 
-* Two ZeroBorderEdges generate in higher levels 
+* Two ZeroBorderEdges generate in higher levels:
 * TWO parallel OverlayBorderEdges for ONEWAY SaraEdge
     * `exitOverlayEdge1` and `entryOverlayEdge1`
 * and another TWO for DOUBLEWAY SaraEdge
@@ -137,7 +141,7 @@ for (int level = 1; level < OverlayBuilder.layerCount - 1; level++) {
 
 ## Find border edges in SaraGraph
 * core function for overlay graph building
-* checks levels where SaraEdge is a border edge:
+* checks levels where SaraEdge is a border edge and creates related border edges and data:
 
 ```java
 for (SaraEdge saraEdge : saraGraph.getEdges()) {
